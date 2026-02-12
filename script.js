@@ -1,8 +1,7 @@
-// Flower class represents an animated flower
+console.log("script.js chargé");
+
 class Flower {
-  constructor(_s, _cx, _cy) {
-    this.s = _s; // String associated with the flower
-    this.len = this.s.length; // Length of the string
+  constructor(_cx, _cy) {
     this.cx = _cx; // X-coordinate of the flower's center
     this.cy = _cy; // Y-coordinate of the flower's center
     this.petalCount = int(random(5, 12)); // Random number of petals
@@ -112,24 +111,6 @@ let hearts = [];
 // Background color
 let bg = '#0C2C40';
 
-// Array of text files with lyrics
-let lyrics = [
-  "data/Song 1.txt",
-  "data/Song 2.txt",
-  "data/Song 3.txt",
-  "data/Song 4.txt",
-  "data/Song 5.txt"
-];
-
-let fileCount = 0; // Counter for the current text file
-let lines; // Array to store lines from the text files
-
-// Preload function to load text files
-function preload() {
-  lines = loadStrings(lyrics[fileCount % lyrics.length]);
-  console.log("Loaded lines: ", lines); // Check if the lines are loaded correctly
-}
-
 // Setup function to initialize the canvas and elements
 function setup() {
   let container = select('#flower-container');
@@ -171,7 +152,7 @@ function draw() {
 function addFlower() {
   let x = random(width);
   let y = random(height);
-  let newFlower = new Flower(lines[fileCount % lines.length], x, y);
+  let newFlower = new Flower(x, y);
   flowers.push(newFlower);
 }
 
@@ -188,15 +169,6 @@ function windowResized() {
   resizeCanvas(windowWidth, windowHeight);
 }
 
-// Function to handle key releases for navigation
-function keyReleased() {
-  if (key == 'n') {
-    fileCount++;
-    preload();
-    setup();
-  }
-}
-
 // DOMContentLoaded event to set up the message navigation logic
 document.addEventListener("DOMContentLoaded", function() {
   console.log("DOM fully loaded and parsed");
@@ -209,7 +181,6 @@ document.addEventListener("DOMContentLoaded", function() {
   console.log("Messages length:", messages.length);
   console.log("Initial currentMessageIndex:", currentMessageIndex);
 
-  // Function to show the next message
   function showNextMessage() {
     console.log("Next button clicked");
     messages[currentMessageIndex].classList.remove("visible");
@@ -222,7 +193,6 @@ document.addEventListener("DOMContentLoaded", function() {
     console.log("Current message index after next:", currentMessageIndex);
   }
 
-  // Function to show the previous message
   function showPrevMessage() {
     console.log("Prev button clicked");
     messages[currentMessageIndex].classList.remove("visible");
@@ -248,10 +218,12 @@ document.addEventListener("DOMContentLoaded", function() {
     };
   };
 
-  nextButton.addEventListener("click", debounce(showNextMessage, 300));
-  prevButton.addEventListener("click", debounce(showPrevMessage, 300));
-  nextButton.addEventListener("touchstart", debounce(showNextMessage, 300));
-  prevButton.addEventListener("touchstart", debounce(showPrevMessage, 300));
+  if (nextButton && prevButton) {
+    nextButton.addEventListener("click", debounce(showNextMessage, 300));
+    prevButton.addEventListener("click", debounce(showPrevMessage, 300));
+    nextButton.addEventListener("touchstart", debounce(showNextMessage, 300));
+    prevButton.addEventListener("touchstart", debounce(showPrevMessage, 300));
+  }
 
   console.log("Event listeners added");
 });
