@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Press Enter</title>
+
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+    }
+
+    .enter {
+      color: white;
+      font-size: 2em;
+      letter-spacing: 3px;
+      animation: blink 1.5s infinite;
+      text-shadow: 0 0 12px rgba(255, 255, 255, 0.35);
+      user-select: none;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="enter">Press ENTER...</div>
+
+  <script>
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") window.location.href = "flowers.html";
+    });
+  </script>
+</body>
+</html>
